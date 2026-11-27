@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-11-27
+
 ### Added
 
 - First version of the Yale Smart Living integration, through the Yale cloud.
@@ -28,4 +30,5 @@ the notes of the version's GitHub Release.
 - CI (format, lint, tests on Node 22 and 24, store checks, Docker build),
   Release, multi-arch build and GitHub Release workflows, Dependabot.
 
-[Unreleased]: https://github.com/prohand/gladys-yalesmartliving/commits/main
+[Unreleased]: https://github.com/prohand/gladys-yalesmartliving/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/prohand/gladys-yalesmartliving/releases/tag/v1.0.1

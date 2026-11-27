@@ -8,8 +8,8 @@
     "de": "Schalte deine Yale-Smart-Living-Alarmanlage scharf und verfolge Türkontakte und Schlösser.",
     "es": "Arme o desarme su alarma Yale Smart Living y siga sus contactos de puerta y cerraduras."
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/prohand/gladys-yalesmartliving:1.0.0",
+  "version": "1.0.1",
+  "docker_image": "ghcr.io/prohand/gladys-yalesmartliving:1.0.1",
   "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-yalesmartliving/main/cover.png",
   "categories": ["security"],
@@ -210,7 +210,12 @@
           "options": [
             {
               "value": "disarm",
-              "label": { "en": "Disarmed", "fr": "Désarmée", "de": "Unscharf", "es": "Desarmada" }
+              "label": {
+                "en": "Disarmed",
+                "fr": "Désarmée",
+                "de": "Unscharf",
+                "es": "Desarmada"
+              }
             },
             {
               "value": "home",
@@ -244,7 +249,12 @@
           "options": [
             {
               "value": "gladys",
-              "label": { "en": "Gladys", "fr": "Gladys", "de": "Gladys", "es": "Gladys" }
+              "label": {
+                "en": "Gladys",
+                "fr": "Gladys",
+                "de": "Gladys",
+                "es": "Gladys"
+              }
             },
             {
               "value": "yale",
@@ -310,21 +320,41 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Door", "fr": "Porte", "de": "Tür", "es": "Puerta" },
+          "label": {
+            "en": "Door",
+            "fr": "Porte",
+            "de": "Tür",
+            "es": "Puerta"
+          },
           "required": false
         },
         {
           "key": "state",
           "type": "multi_select",
-          "label": { "en": "State", "fr": "État", "de": "Zustand", "es": "Estado" },
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          },
           "options": [
             {
               "value": "open",
-              "label": { "en": "Opened", "fr": "Ouverte", "de": "Geöffnet", "es": "Abierta" }
+              "label": {
+                "en": "Opened",
+                "fr": "Ouverte",
+                "de": "Geöffnet",
+                "es": "Abierta"
+              }
             },
             {
               "value": "closed",
-              "label": { "en": "Closed", "fr": "Fermée", "de": "Geschlossen", "es": "Cerrada" }
+              "label": {
+                "en": "Closed",
+                "fr": "Fermée",
+                "de": "Geschlossen",
+                "es": "Cerrada"
+              }
             }
           ]
         }
@@ -343,7 +373,12 @@
         {
           "key": "state",
           "type": "string",
-          "label": { "en": "State", "fr": "État", "de": "Zustand", "es": "Estado" }
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          }
         }
       ]
     },
@@ -366,17 +401,32 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Lock", "fr": "Serrure", "de": "Schloss", "es": "Cerradura" },
+          "label": {
+            "en": "Lock",
+            "fr": "Serrure",
+            "de": "Schloss",
+            "es": "Cerradura"
+          },
           "required": false
         },
         {
           "key": "state",
           "type": "multi_select",
-          "label": { "en": "State", "fr": "État", "de": "Zustand", "es": "Estado" },
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          },
           "options": [
             {
               "value": "locked",
-              "label": { "en": "Locked", "fr": "Verrouillée", "de": "Verriegelt", "es": "Cerrada" }
+              "label": {
+                "en": "Locked",
+                "fr": "Verrouillée",
+                "de": "Verriegelt",
+                "es": "Cerrada"
+              }
             },
             {
               "value": "unlocked",
@@ -401,7 +451,12 @@
           "options": [
             {
               "value": "gladys",
-              "label": { "en": "Gladys", "fr": "Gladys", "de": "Gladys", "es": "Gladys" }
+              "label": {
+                "en": "Gladys",
+                "fr": "Gladys",
+                "de": "Gladys",
+                "es": "Gladys"
+              }
             },
             {
               "value": "yale",
@@ -429,7 +484,12 @@
         {
           "key": "state",
           "type": "string",
-          "label": { "en": "State", "fr": "État", "de": "Zustand", "es": "Estado" }
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          }
         },
         {
           "key": "origin",
@@ -461,7 +521,12 @@
         {
           "key": "fault",
           "type": "multi_select",
-          "label": { "en": "Fault", "fr": "Défaut", "de": "Störung", "es": "Fallo" },
+          "label": {
+            "en": "Fault",
+            "fr": "Défaut",
+            "de": "Störung",
+            "es": "Fallo"
+          },
           "options": [
             {
               "value": "power",
@@ -506,7 +571,12 @@
         {
           "key": "fault",
           "type": "string",
-          "label": { "en": "Fault", "fr": "Défaut", "de": "Störung", "es": "Fallo" }
+          "label": {
+            "en": "Fault",
+            "fr": "Défaut",
+            "de": "Störung",
+            "es": "Fallo"
+          }
         }
       ]
     }
@@ -531,12 +601,22 @@
         {
           "key": "mode",
           "type": "select",
-          "label": { "en": "Mode", "fr": "Mode", "de": "Modus", "es": "Modo" },
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          },
           "required": true,
           "options": [
             {
               "value": "disarm",
-              "label": { "en": "Disarm", "fr": "Désarmer", "de": "Unscharf", "es": "Desarmar" }
+              "label": {
+                "en": "Disarm",
+                "fr": "Désarmer",
+                "de": "Unscharf",
+                "es": "Desarmar"
+              }
             },
             {
               "value": "home",
@@ -602,7 +682,12 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Lock", "fr": "Serrure", "de": "Schloss", "es": "Cerradura" },
+          "label": {
+            "en": "Lock",
+            "fr": "Serrure",
+            "de": "Schloss",
+            "es": "Cerradura"
+          },
           "required": true
         }
       ],
@@ -610,7 +695,12 @@
         {
           "key": "done",
           "type": "boolean",
-          "label": { "en": "Locked", "fr": "Verrouillée", "de": "Verriegelt", "es": "Cerrada" }
+          "label": {
+            "en": "Locked",
+            "fr": "Verrouillée",
+            "de": "Verriegelt",
+            "es": "Cerrada"
+          }
         }
       ]
     },
@@ -634,7 +724,12 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Lock", "fr": "Serrure", "de": "Schloss", "es": "Cerradura" },
+          "label": {
+            "en": "Lock",
+            "fr": "Serrure",
+            "de": "Schloss",
+            "es": "Cerradura"
+          },
           "required": true
         }
       ],
@@ -670,7 +765,12 @@
         {
           "key": "mode",
           "type": "string",
-          "label": { "en": "Mode", "fr": "Mode", "de": "Modus", "es": "Modo" }
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          }
         },
         {
           "key": "open_doors",
