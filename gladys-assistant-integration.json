@@ -1,0 +1,737 @@
+{
+  "manifest_version": 1,
+  "type": "device",
+  "name": "Yale Smart Living",
+  "description": {
+    "en": "Arm or disarm your Yale Smart Living alarm and follow its door contacts and smart locks.",
+    "fr": "Armez ou désarmez votre alarme Yale Smart Living, suivez contacts de porte et serrures.",
+    "de": "Schalte deine Yale-Smart-Living-Alarmanlage scharf und verfolge Türkontakte und Schlösser.",
+    "es": "Arme o desarme su alarma Yale Smart Living y siga sus contactos de puerta y cerraduras."
+  },
+  "version": "1.0.0",
+  "docker_image": "ghcr.io/prohand/gladys-yalesmartliving:1.0.0",
+  "gladys_version": ">=5.3.0",
+  "cover_image": "https://raw.githubusercontent.com/prohand/gladys-yalesmartliving/main/cover.png",
+  "categories": ["security"],
+  "keywords": [
+    "yale",
+    "smart living",
+    "yale sync",
+    "smart home alarm",
+    "doorman",
+    "conexis",
+    "alarm",
+    "alarme",
+    "door lock",
+    "serrure connectée"
+  ],
+  "countries": [
+    "GB",
+    "IE",
+    "FR",
+    "BE",
+    "NL",
+    "LU",
+    "DE",
+    "AT",
+    "CH",
+    "ES",
+    "PT",
+    "IT",
+    "SE",
+    "NO",
+    "DK",
+    "FI"
+  ],
+  "transports": ["cloud"],
+  "config_schema": [
+    {
+      "key": "intro",
+      "type": "section",
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
+      "description": {
+        "en": "Use the e-mail and password of your Yale Smart Living app account. The integration reads your alarm through the Yale cloud, like the app does: the alarm hub must be online. Tip: create a second user in the Yale app for Gladys, so your own password never changes for it.",
+        "fr": "Utilisez l'e-mail et le mot de passe de votre compte de l'application Yale Smart Living. L'intégration lit votre alarme via le cloud Yale, comme l'application : la centrale doit être en ligne. Conseil : créez un second utilisateur dans l'application Yale pour Gladys, ainsi votre propre mot de passe n'est jamais concerné.",
+        "de": "Verwende die E-Mail-Adresse und das Passwort deines Kontos der Yale-Smart-Living-App. Die Integration liest deine Alarmanlage über die Yale-Cloud, wie die App: Die Zentrale muss online sein. Tipp: Lege in der Yale-App einen zweiten Benutzer für Gladys an, damit dein eigenes Passwort davon unberührt bleibt.",
+        "es": "Use el correo y la contraseña de su cuenta de la app Yale Smart Living. La integración lee su alarma a través de la nube de Yale, como la app: la central debe estar en línea. Consejo: cree un segundo usuario en la app Yale para Gladys, así su propia contraseña nunca se ve afectada."
+      },
+      "links": [
+        {
+          "url": "https://github.com/prohand/gladys-yalesmartliving/blob/main/docs/en.md",
+          "label": {
+            "en": "Integration documentation",
+            "fr": "Documentation de l'intégration",
+            "de": "Dokumentation der Integration",
+            "es": "Documentación de la integración"
+          }
+        }
+      ]
+    },
+    {
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "Yale account e-mail",
+        "fr": "E-mail du compte Yale",
+        "de": "E-Mail des Yale-Kontos",
+        "es": "Correo de la cuenta Yale"
+      },
+      "description": {
+        "en": "The e-mail you sign in with in the Yale Smart Living app.",
+        "fr": "L'e-mail avec lequel vous vous connectez à l'application Yale Smart Living.",
+        "de": "Die E-Mail-Adresse, mit der du dich in der Yale-Smart-Living-App anmeldest.",
+        "es": "El correo con el que inicia sesión en la app Yale Smart Living."
+      },
+      "placeholder": {
+        "en": "you@example.com",
+        "fr": "vous@exemple.fr",
+        "de": "du@beispiel.de",
+        "es": "usted@ejemplo.es"
+      },
+      "required": true
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Yale account password",
+        "fr": "Mot de passe du compte Yale",
+        "de": "Passwort des Yale-Kontos",
+        "es": "Contraseña de la cuenta Yale"
+      },
+      "description": {
+        "en": "Stored by Gladys as a secret, never written to the logs.",
+        "fr": "Conservé par Gladys comme un secret, jamais écrit dans les journaux.",
+        "de": "Von Gladys als Geheimnis gespeichert, nie in die Protokolle geschrieben.",
+        "es": "Gladys lo guarda como secreto, nunca se escribe en los registros."
+      },
+      "required": true
+    },
+    {
+      "key": "area_id",
+      "type": "number",
+      "label": {
+        "en": "Alarm area",
+        "fr": "Zone de l'alarme",
+        "de": "Alarmbereich",
+        "es": "Zona de la alarma"
+      },
+      "description": {
+        "en": "The area of the hub Gladys arms and disarms. Leave 1 unless your hub has several areas.",
+        "fr": "La zone de la centrale que Gladys arme et désarme. Laissez 1 sauf si votre centrale a plusieurs zones.",
+        "de": "Der Bereich der Zentrale, den Gladys scharf und unscharf schaltet. Lass 1 stehen, es sei denn, deine Zentrale hat mehrere Bereiche.",
+        "es": "La zona de la central que Gladys arma y desarma. Deje 1 salvo que su central tenga varias zonas."
+      },
+      "required": false,
+      "default": 1,
+      "min": 1,
+      "max": 99
+    },
+    {
+      "key": "lock_pin_code",
+      "type": "secret",
+      "label": {
+        "en": "Lock PIN code",
+        "fr": "Code PIN des serrures",
+        "de": "PIN-Code der Schlösser",
+        "es": "Código PIN de las cerraduras"
+      },
+      "description": {
+        "en": "Only to unlock a Yale smart lock from Gladys: a PIN code of the lock. Leave empty and Gladys can lock the doors, never unlock them.",
+        "fr": "Uniquement pour déverrouiller une serrure Yale depuis Gladys : un code PIN de la serrure. Laissez vide et Gladys pourra verrouiller les portes, jamais les déverrouiller.",
+        "de": "Nur zum Entriegeln eines Yale-Schlosses aus Gladys: ein PIN-Code des Schlosses. Leer gelassen kann Gladys die Türen verriegeln, aber nie entriegeln.",
+        "es": "Solo para abrir una cerradura Yale desde Gladys: un código PIN de la cerradura. Si lo deja vacío, Gladys podrá cerrar las puertas, nunca abrirlas."
+      },
+      "required": false
+    },
+    {
+      "key": "refresh_interval",
+      "type": "number",
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
+      "description": {
+        "en": "How often the Yale cloud is read, in seconds (30 to 3600). A change is not seen sooner than that.",
+        "fr": "Fréquence de lecture du cloud Yale, en secondes (30 à 3600). Un changement n'est pas vu plus tôt.",
+        "de": "Wie oft die Yale-Cloud gelesen wird, in Sekunden (30 bis 3600). Eine Änderung wird nicht früher erkannt.",
+        "es": "Frecuencia de lectura de la nube de Yale, en segundos (30 a 3600). Un cambio no se ve antes."
+      },
+      "required": false,
+      "default": 60,
+      "min": 30,
+      "max": 3600
+    }
+  ],
+  "actions": [
+    {
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 45
+    }
+  ],
+  "scene_triggers": [
+    {
+      "key": "alarm_mode_changed",
+      "label": {
+        "en": "The Yale alarm mode changes",
+        "fr": "Le mode de l'alarme Yale change",
+        "de": "Der Modus der Yale-Alarmanlage ändert sich",
+        "es": "Cambia el modo de la alarma Yale"
+      },
+      "description": {
+        "en": "The alarm was armed or disarmed, from Gladys, the app, a keypad or a key fob.",
+        "fr": "L'alarme a été armée ou désarmée, depuis Gladys, l'application, un clavier ou un badge.",
+        "de": "Die Alarmanlage wurde scharf oder unscharf geschaltet, über Gladys, die App, ein Tastenfeld oder einen Schlüsselanhänger.",
+        "es": "La alarma se ha armado o desarmado, desde Gladys, la app, un teclado o un llavero."
+      },
+      "fields": [
+        {
+          "key": "mode",
+          "type": "multi_select",
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Modus",
+            "es": "Nuevo modo"
+          },
+          "options": [
+            {
+              "value": "disarm",
+              "label": { "en": "Disarmed", "fr": "Désarmée", "de": "Unscharf", "es": "Desarmada" }
+            },
+            {
+              "value": "home",
+              "label": {
+                "en": "Armed home",
+                "fr": "Armée partielle",
+                "de": "Intern scharf",
+                "es": "Armada parcial"
+              }
+            },
+            {
+              "value": "arm",
+              "label": {
+                "en": "Armed away",
+                "fr": "Armée totale",
+                "de": "Extern scharf",
+                "es": "Armada total"
+              }
+            }
+          ]
+        },
+        {
+          "key": "origin",
+          "type": "multi_select",
+          "label": {
+            "en": "Changed from",
+            "fr": "Changé depuis",
+            "de": "Geändert über",
+            "es": "Cambiado desde"
+          },
+          "options": [
+            {
+              "value": "gladys",
+              "label": { "en": "Gladys", "fr": "Gladys", "de": "Gladys", "es": "Gladys" }
+            },
+            {
+              "value": "yale",
+              "label": {
+                "en": "Yale (app, keypad, key fob)",
+                "fr": "Yale (appli, clavier, badge)",
+                "de": "Yale (App, Tastenfeld, Anhänger)",
+                "es": "Yale (app, teclado, llavero)"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Modus",
+            "es": "Nuevo modo"
+          }
+        },
+        {
+          "key": "previous_mode",
+          "type": "string",
+          "label": {
+            "en": "Previous mode",
+            "fr": "Mode précédent",
+            "de": "Vorheriger Modus",
+            "es": "Modo anterior"
+          }
+        },
+        {
+          "key": "origin",
+          "type": "string",
+          "label": {
+            "en": "Changed from",
+            "fr": "Changé depuis",
+            "de": "Geändert über",
+            "es": "Cambiado desde"
+          }
+        }
+      ]
+    },
+    {
+      "key": "door_state_changed",
+      "label": {
+        "en": "A Yale door opens or closes",
+        "fr": "Une porte Yale s'ouvre ou se ferme",
+        "de": "Eine Yale-Tür öffnet oder schließt sich",
+        "es": "Una puerta Yale se abre o se cierra"
+      },
+      "description": {
+        "en": "A door contact, or the door of a smart lock, changed state. Seen at the next cloud read.",
+        "fr": "Un contact de porte, ou la porte d'une serrure connectée, a changé d'état. Vu à la lecture suivante du cloud.",
+        "de": "Ein Türkontakt oder die Tür eines smarten Schlosses hat den Zustand geändert. Erkannt beim nächsten Lesen der Cloud.",
+        "es": "Un contacto de puerta, o la puerta de una cerradura inteligente, ha cambiado de estado. Se ve en la siguiente lectura de la nube."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": { "en": "Door", "fr": "Porte", "de": "Tür", "es": "Puerta" },
+          "required": false
+        },
+        {
+          "key": "state",
+          "type": "multi_select",
+          "label": { "en": "State", "fr": "État", "de": "Zustand", "es": "Estado" },
+          "options": [
+            {
+              "value": "open",
+              "label": { "en": "Opened", "fr": "Ouverte", "de": "Geöffnet", "es": "Abierta" }
+            },
+            {
+              "value": "closed",
+              "label": { "en": "Closed", "fr": "Fermée", "de": "Geschlossen", "es": "Cerrada" }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Door name",
+            "fr": "Nom de la porte",
+            "de": "Name der Tür",
+            "es": "Nombre de la puerta"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": { "en": "State", "fr": "État", "de": "Zustand", "es": "Estado" }
+        }
+      ]
+    },
+    {
+      "key": "lock_state_changed",
+      "label": {
+        "en": "A Yale lock is locked or unlocked",
+        "fr": "Une serrure Yale est verrouillée ou déverrouillée",
+        "de": "Ein Yale-Schloss wird verriegelt oder entriegelt",
+        "es": "Una cerradura Yale se cierra o se abre"
+      },
+      "description": {
+        "en": "The bolt of a smart lock moved, from Gladys, the app, a code, a key or the thumb turn.",
+        "fr": "Le pêne d'une serrure connectée a bougé, depuis Gladys, l'application, un code, une clé ou le bouton.",
+        "de": "Der Riegel eines smarten Schlosses hat sich bewegt, über Gladys, die App, einen Code, einen Schlüssel oder den Drehknauf.",
+        "es": "El cerrojo de una cerradura inteligente se ha movido, desde Gladys, la app, un código, una llave o el pomo."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": { "en": "Lock", "fr": "Serrure", "de": "Schloss", "es": "Cerradura" },
+          "required": false
+        },
+        {
+          "key": "state",
+          "type": "multi_select",
+          "label": { "en": "State", "fr": "État", "de": "Zustand", "es": "Estado" },
+          "options": [
+            {
+              "value": "locked",
+              "label": { "en": "Locked", "fr": "Verrouillée", "de": "Verriegelt", "es": "Cerrada" }
+            },
+            {
+              "value": "unlocked",
+              "label": {
+                "en": "Unlocked",
+                "fr": "Déverrouillée",
+                "de": "Entriegelt",
+                "es": "Abierta"
+              }
+            }
+          ]
+        },
+        {
+          "key": "origin",
+          "type": "multi_select",
+          "label": {
+            "en": "Changed from",
+            "fr": "Changé depuis",
+            "de": "Geändert über",
+            "es": "Cambiado desde"
+          },
+          "options": [
+            {
+              "value": "gladys",
+              "label": { "en": "Gladys", "fr": "Gladys", "de": "Gladys", "es": "Gladys" }
+            },
+            {
+              "value": "yale",
+              "label": {
+                "en": "Yale (app, code, key)",
+                "fr": "Yale (appli, code, clé)",
+                "de": "Yale (App, Code, Schlüssel)",
+                "es": "Yale (app, código, llave)"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Lock name",
+            "fr": "Nom de la serrure",
+            "de": "Name des Schlosses",
+            "es": "Nombre de la cerradura"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": { "en": "State", "fr": "État", "de": "Zustand", "es": "Estado" }
+        },
+        {
+          "key": "origin",
+          "type": "string",
+          "label": {
+            "en": "Changed from",
+            "fr": "Changé depuis",
+            "de": "Geändert über",
+            "es": "Cambiado desde"
+          }
+        }
+      ]
+    },
+    {
+      "key": "panel_fault",
+      "label": {
+        "en": "The Yale hub reports a fault",
+        "fr": "La centrale Yale signale un défaut",
+        "de": "Die Yale-Zentrale meldet eine Störung",
+        "es": "La central Yale indica un fallo"
+      },
+      "description": {
+        "en": "Mains power lost, low hub battery, tamper or radio jamming: fired when the fault appears.",
+        "fr": "Coupure secteur, batterie faible, autoprotection ou brouillage radio : déclenché à l'apparition du défaut.",
+        "de": "Netzausfall, schwache Batterie, Sabotage oder Funkstörung: ausgelöst, sobald die Störung auftritt.",
+        "es": "Corte de red, batería baja, sabotaje o interferencia de radio: se activa cuando aparece el fallo."
+      },
+      "fields": [
+        {
+          "key": "fault",
+          "type": "multi_select",
+          "label": { "en": "Fault", "fr": "Défaut", "de": "Störung", "es": "Fallo" },
+          "options": [
+            {
+              "value": "power",
+              "label": {
+                "en": "Mains power lost",
+                "fr": "Coupure secteur",
+                "de": "Netzausfall",
+                "es": "Corte de red"
+              }
+            },
+            {
+              "value": "battery",
+              "label": {
+                "en": "Low hub battery",
+                "fr": "Batterie faible",
+                "de": "Batterie schwach",
+                "es": "Batería baja"
+              }
+            },
+            {
+              "value": "tamper",
+              "label": {
+                "en": "Tamper",
+                "fr": "Autoprotection",
+                "de": "Sabotage",
+                "es": "Sabotaje"
+              }
+            },
+            {
+              "value": "jam",
+              "label": {
+                "en": "Radio jamming",
+                "fr": "Brouillage radio",
+                "de": "Funkstörung",
+                "es": "Interferencia"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "fault",
+          "type": "string",
+          "label": { "en": "Fault", "fr": "Défaut", "de": "Störung", "es": "Fallo" }
+        }
+      ]
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "set_alarm_mode",
+      "label": {
+        "en": "Set the Yale alarm mode",
+        "fr": "Changer le mode de l'alarme Yale",
+        "de": "Modus der Yale-Alarmanlage setzen",
+        "es": "Cambiar el modo de la alarma Yale"
+      },
+      "description": {
+        "en": "Arm (away or home) or disarm the Yale alarm.",
+        "fr": "Arme (totale ou partielle) ou désarme l'alarme Yale.",
+        "de": "Schaltet die Yale-Alarmanlage scharf (extern oder intern) oder unscharf.",
+        "es": "Arma (total o parcial) o desarma la alarma Yale."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "mode",
+          "type": "select",
+          "label": { "en": "Mode", "fr": "Mode", "de": "Modus", "es": "Modo" },
+          "required": true,
+          "options": [
+            {
+              "value": "disarm",
+              "label": { "en": "Disarm", "fr": "Désarmer", "de": "Unscharf", "es": "Desarmar" }
+            },
+            {
+              "value": "home",
+              "label": {
+                "en": "Arm home",
+                "fr": "Armer en partiel",
+                "de": "Intern scharf",
+                "es": "Armar parcial"
+              }
+            },
+            {
+              "value": "arm",
+              "label": {
+                "en": "Arm away",
+                "fr": "Armer en total",
+                "de": "Extern scharf",
+                "es": "Armar total"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "done",
+          "type": "boolean",
+          "label": {
+            "en": "Mode changed",
+            "fr": "Mode changé",
+            "de": "Modus geändert",
+            "es": "Modo cambiado"
+          }
+        },
+        {
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "Current mode",
+            "fr": "Mode actuel",
+            "de": "Aktueller Modus",
+            "es": "Modo actual"
+          }
+        }
+      ]
+    },
+    {
+      "key": "lock_door",
+      "label": {
+        "en": "Lock a Yale lock",
+        "fr": "Verrouiller une serrure Yale",
+        "de": "Ein Yale-Schloss verriegeln",
+        "es": "Cerrar una cerradura Yale"
+      },
+      "description": {
+        "en": "Throw the bolt of a smart lock. The door must be closed.",
+        "fr": "Ferme le pêne d'une serrure connectée. La porte doit être fermée.",
+        "de": "Schließt den Riegel eines smarten Schlosses. Die Tür muss geschlossen sein.",
+        "es": "Echa el cerrojo de una cerradura inteligente. La puerta debe estar cerrada."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": { "en": "Lock", "fr": "Serrure", "de": "Schloss", "es": "Cerradura" },
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "done",
+          "type": "boolean",
+          "label": { "en": "Locked", "fr": "Verrouillée", "de": "Verriegelt", "es": "Cerrada" }
+        }
+      ]
+    },
+    {
+      "key": "unlock_door",
+      "label": {
+        "en": "Unlock a Yale lock",
+        "fr": "Déverrouiller une serrure Yale",
+        "de": "Ein Yale-Schloss entriegeln",
+        "es": "Abrir una cerradura Yale"
+      },
+      "description": {
+        "en": "Draw the bolt of a smart lock, with the PIN code of the configuration.",
+        "fr": "Ouvre le pêne d'une serrure connectée, avec le code PIN de la configuration.",
+        "de": "Öffnet den Riegel eines smarten Schlosses, mit dem PIN-Code der Konfiguration.",
+        "es": "Abre el cerrojo de una cerradura inteligente, con el código PIN de la configuración."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": { "en": "Lock", "fr": "Serrure", "de": "Schloss", "es": "Cerradura" },
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "done",
+          "type": "boolean",
+          "label": {
+            "en": "Unlocked",
+            "fr": "Déverrouillée",
+            "de": "Entriegelt",
+            "es": "Abierta"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_status",
+      "label": {
+        "en": "Read the Yale alarm now",
+        "fr": "Lire l'alarme Yale maintenant",
+        "de": "Yale-Alarmanlage jetzt lesen",
+        "es": "Leer la alarma Yale ahora"
+      },
+      "description": {
+        "en": "Read the cloud now and give the mode, the open doors and the unlocked locks.",
+        "fr": "Lit le cloud maintenant et donne le mode, les portes ouvertes et les serrures ouvertes.",
+        "de": "Liest jetzt die Cloud und liefert Modus, offene Türen und entriegelte Schlösser.",
+        "es": "Lee la nube ahora y da el modo, las puertas abiertas y las cerraduras abiertas."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "mode",
+          "type": "string",
+          "label": { "en": "Mode", "fr": "Mode", "de": "Modus", "es": "Modo" }
+        },
+        {
+          "key": "open_doors",
+          "type": "number",
+          "label": {
+            "en": "Open doors",
+            "fr": "Portes ouvertes",
+            "de": "Offene Türen",
+            "es": "Puertas abiertas"
+          }
+        },
+        {
+          "key": "unlocked_locks",
+          "type": "number",
+          "label": {
+            "en": "Unlocked locks",
+            "fr": "Serrures déverrouillées",
+            "de": "Entriegelte Schlösser",
+            "es": "Cerraduras abiertas"
+          }
+        }
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "key": "yale_alarm",
+      "label": {
+        "en": "Yale alarm",
+        "fr": "Alarme Yale",
+        "de": "Yale-Alarm",
+        "es": "Alarma Yale"
+      },
+      "description": {
+        "en": "Alarm mode, hub health, doors and locks, with optional arm buttons.",
+        "fr": "Mode de l'alarme, état de la centrale, portes et serrures, boutons d'armement en option.",
+        "de": "Alarmmodus, Zustand der Zentrale, Türen und Schlösser, optional Scharfschalt-Tasten.",
+        "es": "Modo de alarma, estado de la central, puertas y cerraduras, botones de armado opcionales."
+      },
+      "icon": "shield",
+      "settings": [
+        {
+          "key": "show_controls",
+          "type": "boolean",
+          "label": {
+            "en": "Show the arm and disarm buttons",
+            "fr": "Afficher les boutons armer et désarmer",
+            "de": "Scharf- und Unscharf-Tasten zeigen",
+            "es": "Mostrar los botones armar y desarmar"
+          },
+          "description": {
+            "en": "Off by default: anyone who sees this dashboard could disarm the alarm.",
+            "fr": "Désactivé par défaut : toute personne voyant ce tableau de bord pourrait désarmer l'alarme.",
+            "de": "Standardmäßig aus: Jeder, der dieses Dashboard sieht, könnte den Alarm unscharf schalten.",
+            "es": "Desactivado por defecto: cualquiera que vea este panel podría desarmar la alarma."
+          },
+          "required": false,
+          "default": false
+        }
+      ],
+      "action_timeout_seconds": 30
+    }
+  ]
+}
